@@ -1,0 +1,152 @@
+---
+interface Landscape {
+  emoji: string;
+  place: string;
+  country: string;
+  description: string;
+  tags: string[];
+  gradient: string;
+}
+
+const landscapes: Landscape[] = [
+  {
+    emoji: "🌅",
+    place: "Atardecer en Lisboa",
+    country: "Portugal 🇵🇹",
+    description: "El río Tajo se viste de oro y naranja mientras la ciudad canta fado.",
+    tags: ["Romántico", "Mágico"],
+    gradient: "linear-gradient(135deg, #ff6b6b, #feca57, #ff9ff3)",
+  },
+  {
+    emoji: "🏖️",
+    place: "Ipanema al amanecer",
+    country: "Brasil 🇧🇷",
+    description: "Olas suaves, arena dorada y el sonido del bossa nova flotando en el aire.",
+    tags: ["Tropical", "Soñado"],
+    gradient: "linear-gradient(135deg, #48dbfb, #1dd1a1, #feca57)",
+  },
+  {
+    emoji: "🏔️",
+    place: "Machu Picchu",
+    country: "Perú 🇵🇪",
+    description: "La ciudad perdida de los Incas, envuelta en nubes. La maravilla que me define.",
+    tags: ["Ancestral", "Impresionante"],
+    gradient: "linear-gradient(135deg, #26de81, #2bcbba, #a29bfe)",
+  },
+  {
+    emoji: "🌊",
+    place: "Algarve & Praia da Marinha",
+    country: "Portugal 🇵🇹",
+    description: "Acantilados dorados cayendo al Atlántico. El lugar más bello del sur de Europa.",
+    tags: ["Dramático", "Hermoso"],
+    gradient: "linear-gradient(135deg, #74b9ff, #a29bfe, #fd79a8)",
+  },
+  {
+    emoji: "🌿",
+    place: "Amazonía peruana",
+    country: "Perú 🇵🇪",
+    description: "El pulmón del mundo. Una selva viva que respira, canta y nunca deja de sorprender.",
+    tags: ["Vivo", "Selvático"],
+    gradient: "linear-gradient(135deg, #00b894, #55efc4, #a29bfe)",
+  },
+  {
+    emoji: "🏟️",
+    place: "Río de Janeiro",
+    country: "Brasil 🇧🇷",
+    description: "El Cristo Redentor abrazando la ciudad más vibrante del mundo. Energía pura.",
+    tags: ["Vibrante", "Icónico"],
+    gradient: "linear-gradient(135deg, #fd79a8, #fdcb6e, #6c5ce7)",
+  },
+];
+---
+
+<section
+  id="paisajes"
+  class="section-base"
+  style="background: #fff8f0;"
+>
+  <div class="max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-16 reveal">
+      <span
+        class="inline-block glass-card px-5 py-2 text-sm font-semibold tracking-widest uppercase mb-4"
+        style="color:#e91e8c;"
+      >
+        🗺️ Nuestra Galería de Paisajes
+      </span>
+      <h2
+        class="font-display text-5xl md:text-6xl font-bold gradient-text mb-4"
+      >
+        El mundo que nos espera
+      </h2>
+      <p class="text-lg max-w-xl mx-auto" style="color:#7c3060;">
+        Cada lugar en este mundo tiene algo que me recuerda a ti: la belleza, 
+        la magia, lo inexplicable.
+      </p>
+    </div>
+
+    <!-- Landscape grid (masonry-like with CSS grid) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {landscapes.map((ls, i) => (
+        <div
+          class="reveal group rounded-2xl overflow-hidden cursor-default"
+          style={`animation-delay:${i * 0.1}s;`}
+        >
+          <!-- Gradient card with hover lift -->
+          <div
+            class="relative h-64 flex flex-col justify-end p-6 transition-transform duration-500 group-hover:scale-[1.03] group-hover:shadow-2xl rounded-2xl"
+            style={`background:${ls.gradient}; box-shadow:0 8px 32px rgba(0,0,0,0.12);`}
+          >
+            <!-- Emoji -->
+            <div class="text-5xl mb-3 transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-1">
+              {ls.emoji}
+            </div>
+
+            <!-- Tags -->
+            <div class="flex gap-2 mb-2">
+              {ls.tags.map((tag) => (
+                <span
+                  class="text-xs px-2 py-1 rounded-full font-semibold"
+                  style="background:rgba(255,255,255,0.3); color:#fff; backdrop-filter:blur(8px);"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <!-- Place name -->
+            <h3 class="font-display text-xl font-bold text-white drop-shadow-md">
+              {ls.place}
+            </h3>
+            <p class="text-xs text-white/80 mt-1">{ls.country}</p>
+
+            <!-- Overlay on hover -->
+            <div
+              class="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center p-6"
+              style="background:rgba(0,0,0,0.45); backdrop-filter:blur(4px);"
+            >
+              <p class="text-white text-sm text-center leading-relaxed font-medium">
+                {ls.description}
+              </p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Dream quote -->
+    <div class="mt-16 text-center reveal glass-card p-8 max-w-2xl mx-auto">
+      <p class="text-3xl mb-4">🌍✈️💕</p>
+      <p class="font-script text-2xl" style="color:#e91e8c;">
+        "Cada mapa que veo me hace pensar en los caminos que aún nos faltan recorrer juntos."
+      </p>
+    </div>
+  </div>
+
+  <!-- Wave divider -->
+  <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none pointer-events-none">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:80px;width:100%;">
+      <path d="M0,20 C480,80 960,0 1440,60 L1440,80 L0,80 Z" fill="#fde8ef" />
+    </svg>
+  </div>
+</section>

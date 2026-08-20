@@ -1,0 +1,159 @@
+---
+// Love letter final section
+---
+
+<section
+  id="carta"
+  class="section-base"
+  style="background: linear-gradient(160deg, #fde8ef 0%, #e8d5f5 100%);"
+>
+  <div class="max-w-3xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-12 reveal">
+      <span
+        class="inline-block glass-card px-5 py-2 text-sm font-semibold tracking-widest uppercase mb-4"
+        style="color:#e91e8c;"
+      >
+        💌 Carta abierta
+      </span>
+      <h2
+        class="font-display text-5xl md:text-6xl font-bold gradient-text"
+      >
+        Para ti, Lana
+      </h2>
+    </div>
+
+    <!-- Letter card -->
+    <div
+      class="reveal glass-card p-10 md:p-14 relative"
+      style="background:rgba(255,255,255,0.7);"
+    >
+      <!-- Decorative quote mark -->
+      <div
+        class="font-display text-9xl absolute -top-6 left-6 opacity-10 pointer-events-none select-none"
+        style="color:#e91e8c; line-height:1;"
+      >
+        "
+      </div>
+
+      <!-- Letter content -->
+      <div class="font-script text-xl leading-relaxed space-y-6" style="color:#5a0040;">
+        <p>
+          Lana Vallentina,
+        </p>
+
+        <p>
+          Si estás leyendo esto, espero que una sonrisa se haya asomado en tu cara,
+          aunque sea solo un poquito. Hice esta página pensando en ti, en todo
+          lo que te hace única, en cada cosa que me contaste y que guardo como
+          un tesoro.
+        </p>
+
+        <p>
+          Me gusta que ames viajar. Me gusta imaginarte en las calles de Lisboa
+          con un café en la mano, o bailando samba en alguna playa de Brasil,
+          completamente libre. Me encantaría estar ahí contigo.
+        </p>
+
+        <p>
+          Me gusta que te gusten los animales, porque eso dice todo de tu corazón:
+          que es enorme, que es puro, que tiene espacio para todo lo que necesita
+          ser amado.
+        </p>
+
+        <p>
+          Me gustan tus peluches, porque me recuerdan que dentro de ti vive
+          una niña maravillosa que nunca debería dejar de existir.
+        </p>
+
+        <p>
+          Y me gustan los paisajes que te enamoran, porque yo veo en ellos
+          lo mismo que veo en ti: algo tan hermoso que cuesta creer que sea real.
+        </p>
+
+        <p>
+          Esta página no alcanza para decirte todo lo que siento.
+          Pero quería intentarlo. Quería que supieras que pienso en ti,
+          que me importas, que contigo todo tiene más color.
+        </p>
+
+        <p class="text-right">
+          Con todo mi amor,<br />
+          <span class="font-bold gradient-text" style="font-family:'Playfair Display',serif; -webkit-text-fill-color:unset; font-size:1.5rem;">
+            El que más te quiere 💕
+          </span>
+        </p>
+      </div>
+
+      <!-- Decorative corner hearts -->
+      <div class="absolute top-4 right-4 text-2xl animate-pulse-soft">💗</div>
+      <div class="absolute bottom-4 left-4 text-xl animate-pulse-soft" style="animation-delay:0.5s;">🌸</div>
+    </div>
+
+    <!-- Reason list -->
+    <div class="mt-16 reveal glass-card p-8">
+      <h3
+        class="font-display text-3xl font-bold text-center mb-8 gradient-text"
+      >
+        Razones por las que te quiero
+      </h3>
+      <ul class="space-y-4">
+        {[
+          "Porque tu risa es mi canción favorita.",
+          "Porque viajas con el alma abierta al mundo.",
+          "Porque cuidas a los seres más pequeños.",
+          "Porque tus peluches dicen que tienes el corazón más tierno.",
+          "Porque tienes el coraje de ir detrás de lo que sueñas.",
+          "Porque me haces querer ser mejor persona.",
+          "Porque, simplemente, eres tú.",
+        ].map((reason, i) => (
+          <li
+            class="flex items-center gap-3 text-base"
+            style="color:#5a0040;"
+          >
+            <span
+              class="text-xl animate-twinkle flex-shrink-0"
+              style={`animation-delay:${i * 0.2}s;`}
+            >
+              ✨
+            </span>
+            <span>{reason}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Final footer -->
+<footer
+  class="py-12 text-center"
+  style="background: linear-gradient(135deg, #fde8ef, #e8d5f5);"
+>
+  <div class="max-w-xl mx-auto px-4">
+    <p class="text-5xl mb-4 animate-pulse-soft">💖</p>
+    <p
+      class="font-display text-2xl font-bold gradient-text mb-2"
+    >
+      Lana Vallentina
+    </p>
+    <p class="font-script text-xl mb-6" style="color:#c084fc;">
+      Mi persona favorita en todo el universo.
+    </p>
+
+    <!-- Music credit note -->
+    <p class="text-xs" style="color:#b06080;">
+      🎵 Escuchando: A Thousand Years – Christina Perri &nbsp;|&nbsp; 
+      Hecho con 💕 para ti · {new Date().getFullYear()}
+    </p>
+
+    <!-- Back to top -->
+    <a
+      href="#inicio"
+      class="inline-block mt-6 text-sm font-semibold transition-all duration-300 hover:scale-105"
+      style="color:#e91e8c; text-decoration:none;"
+    >
+      ↑ Volver al inicio
+    </a>
+  </div>
+</footer>

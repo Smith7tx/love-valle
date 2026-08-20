@@ -1,0 +1,118 @@
+---
+// Sticky navigation bar
+const navLinks = [
+  { href: "#inicio",   label: "Inicio",    emoji: "🏠" },
+  { href: "#viajes",  label: "Viajes",    emoji: "✈️" },
+  { href: "#animales",label: "Animales",  emoji: "🐾" },
+  { href: "#peluches",label: "Peluches",  emoji: "🧸" },
+  { href: "#paisajes",label: "Paisajes",  emoji: "🗺️" },
+  { href: "#carta",   label: "Carta",     emoji: "💌" },
+];
+---
+
+<nav
+  id="navbar"
+  class="fixed top-0 left-0 right-0 z-40 transition-all duration-300"
+  style="background: rgba(255, 240, 245, 0.7); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(244, 143, 177, 0.2);"
+>
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a
+      href="#inicio"
+      class="font-display font-bold text-lg gradient-text"
+      style="text-decoration:none;"
+    >
+      Lana 💕
+    </a>
+
+    <!-- Desktop nav links -->
+    <ul class="hidden md:flex items-center gap-1">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="nav-link px-3 py-2 rounded-full text-sm font-semibold transition-all duration-200 hover:scale-105 flex items-center gap-1"
+            style="color:#8b2255; text-decoration:none;"
+          >
+            <span>{link.emoji}</span>
+            <span>{link.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Mobile: hamburger button -->
+    <button
+      id="menu-toggle"
+      class="md:hidden flex flex-col gap-1.5 p-2 rounded-lg"
+      aria-label="Abrir menú"
+      style="background: rgba(233,30,140,0.1);"
+    >
+      <span class="w-5 h-0.5 block rounded" style="background:#e91e8c;"></span>
+      <span class="w-5 h-0.5 block rounded" style="background:#e91e8c;"></span>
+      <span class="w-5 h-0.5 block rounded" style="background:#e91e8c;"></span>
+    </button>
+  </div>
+
+  <!-- Mobile dropdown -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden px-4 pb-4"
+  >
+    <ul class="flex flex-col gap-2">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class="mobile-nav-link flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold"
+            style="color:#8b2255; background:rgba(233,30,140,0.07); text-decoration:none;"
+          >
+            <span>{link.emoji}</span>
+            <span>{link.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<!-- Spacer so content doesn't hide under fixed nav -->
+<div class="h-16"></div>
+
+<script>
+  // Active link highlight on scroll
+  const sections = document.querySelectorAll<HTMLElement>("section[id], footer");
+  const navLinks = document.querySelectorAll<HTMLElement>(".nav-link");
+
+  const highlightNav = () => {
+    let current = "";
+    sections.forEach((section) => {
+      const top = section.offsetTop - 80;
+      if (window.scrollY >= top) current = section.id;
+    });
+    navLinks.forEach((link) => {
+      const href = link.getAttribute("href") ?? "";
+      if (href === `#${current}`) {
+        link.style.background = "rgba(233,30,140,0.12)";
+        link.style.color = "#e91e8c";
+      } else {
+        link.style.background = "transparent";
+        link.style.color = "#8b2255";
+      }
+    });
+  };
+
+  window.addEventListener("scroll", highlightNav, { passive: true });
+  highlightNav();
+
+  // Mobile menu toggle
+  const toggle = document.getElementById("menu-toggle")!;
+  const mobileMenu = document.getElementById("mobile-menu")!;
+  toggle.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+  });
+  // Close on mobile link click
+  document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+    link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+  });
+</script>

@@ -1,0 +1,142 @@
+---
+interface Destination {
+  id: string;
+  emoji: string;
+  country: string;
+  title: string;
+  description: string;
+  highlights: string[];
+  gradient: string;
+  accentColor: string;
+  textColor: string;
+}
+
+const destinations: Destination[] = [
+  {
+    id: "portugal",
+    emoji: "🇵🇹",
+    country: "Portugal",
+    title: "Lisbon & Beyond",
+    description:
+      "Imagínate caminando conmigo por las calles empedradas de Lisboa, escuchando fado mientras el atardecer pinta de naranja el río Tajo. Sintra, Óbidos, el Algarve... todo contigo sería mágico.",
+    highlights: ["🚋 Tranvía 28 en Lisboa", "🏰 Castillo de Sintra", "🌊 Playas del Algarve", "🍷 Vinho e pastéis de nata"],
+    gradient: "linear-gradient(135deg, #1a6b3a 0%, #006400 50%, #d4af37 100%)",
+    accentColor: "#d4af37",
+    textColor: "#fff",
+  },
+  {
+    id: "brasil",
+    emoji: "🇧🇷",
+    country: "Brasil",
+    title: "Cores e Alegria",
+    description:
+      "El carnaval de colores, las playas infinitas, la selva que canta... Brasil tiene la misma energía que tú: vibrante, cálida y que te hace querer bailar. Contigo ahí sería un sueño.",
+    highlights: ["🏖️ Copacabana & Ipanema", "🌿 Amazonas & Pantanal", "🥁 Ritmo del carnaval", "🍹 Açaí y caipirinha"],
+    gradient: "linear-gradient(135deg, #009c3b 0%, #ffdf00 50%, #002776 100%)",
+    accentColor: "#ffdf00",
+    textColor: "#fff",
+  },
+];
+---
+
+<section
+  id="viajes"
+  class="section-base"
+  style="background: #fff8f0;"
+>
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-16 reveal">
+      <span
+        class="inline-block glass-card px-5 py-2 text-sm font-semibold tracking-widest uppercase mb-4"
+        style="color:#e91e8c;"
+      >
+        🌍 Tu Pasaporte de Amor
+      </span>
+      <h2
+        class="font-display text-5xl md:text-6xl font-bold gradient-text"
+        style="margin-bottom:1rem;"
+      >
+        El mundo nos espera
+      </h2>
+      <p class="text-lg max-w-xl mx-auto" style="color:#7c3060;">
+        Hay destinos que sueñan contigo. Y yo soñaría con recorrerlos a tu lado,
+        tomados de la mano.
+      </p>
+    </div>
+
+    <!-- Destination cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      {destinations.map((dest, i) => (
+        <div
+          class={`dest-card glass-card overflow-hidden reveal`}
+          style={`animation-delay:${i * 0.2}s;`}
+        >
+          <!-- Card gradient header -->
+          <div
+            class="relative h-52 flex flex-col items-center justify-center p-6"
+            style={`background:${dest.gradient};`}
+          >
+            <!-- Big flag emoji -->
+            <span class="text-7xl mb-2 animate-bounce-soft">{dest.emoji}</span>
+            <h3
+              class="font-display text-3xl font-bold"
+              style={`color:${dest.accentColor}; text-shadow:0 2px 10px rgba(0,0,0,0.3);`}
+            >
+              {dest.country}
+            </h3>
+            <p class="text-sm font-script" style="color:rgba(255,255,255,0.85);">
+              {dest.title}
+            </p>
+          </div>
+
+          <!-- Card body -->
+          <div class="p-6">
+            <p class="leading-relaxed mb-5" style="color:#5a2040;">
+              {dest.description}
+            </p>
+
+            <!-- Highlights -->
+            <div class="grid grid-cols-2 gap-2">
+              {dest.highlights.map((h) => (
+                <div
+                  class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium"
+                  style="background:rgba(233,30,140,0.07); color:#8b2255;"
+                >
+                  {h}
+                </div>
+              ))}
+            </div>
+
+            <!-- Bottom message -->
+            <p
+              class="font-script text-xl text-center mt-5"
+              style="color:#e91e8c;"
+            >
+              Contigo, siempre ✈️
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Extra romantic quote -->
+    <div class="mt-16 text-center reveal glass-card p-8 mx-auto max-w-2xl">
+      <p
+        class="font-display text-2xl italic leading-relaxed"
+        style="color:#7c3060;"
+      >
+        "El mundo es un libro, y quienes no viajan solo leen una página.
+        <br />
+        <span class="gradient-text font-bold not-italic">Contigo quiero leerlo todo.</span>"
+      </p>
+    </div>
+  </div>
+
+  <!-- Wave divider bottom -->
+  <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none pointer-events-none">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:80px;width:100%;">
+      <path d="M0,0 C360,80 1080,0 1440,60 L1440,80 L0,80 Z" fill="#fde8ef" />
+    </svg>
+  </div>
+</section>

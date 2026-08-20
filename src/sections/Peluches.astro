@@ -1,0 +1,141 @@
+---
+interface Plush {
+  emoji: string;
+  name: string;
+  message: string;
+  color: string;
+  bg: string;
+}
+
+const plushies: Plush[] = [
+  {
+    emoji: "🐻",
+    name: "El Osito de Siempre",
+    message: "El primero de todos. El que guarda todos tus secretos.",
+    color: "#c2855b",
+    bg: "linear-gradient(135deg, #fde8ef, #fff0f5)",
+  },
+  {
+    emoji: "🐰",
+    name: "Conejito Rosado",
+    message: "Tan tierno y suave como tu abrazo. Mi favorito.",
+    color: "#e91e8c",
+    bg: "linear-gradient(135deg, #ffd6e7, #fde8ef)",
+  },
+  {
+    emoji: "🐼",
+    name: "Panda Mochi",
+    message: "Blanco y negro, pero siempre llena tu mundo de color.",
+    color: "#333",
+    bg: "linear-gradient(135deg, #f0f0f0, #fde8ef)",
+  },
+  {
+    emoji: "🦊",
+    name: "Zorrino Curioso",
+    message: "Con esa curiosidad tuya que me encanta, como este zorrito.",
+    color: "#e07340",
+    bg: "linear-gradient(135deg, #ffe4cc, #fde8ef)",
+  },
+  {
+    emoji: "🐸",
+    name: "Ranita Mágica",
+    message: "Verde y alegre, siempre lista para hacerte sonreír.",
+    color: "#4caf50",
+    bg: "linear-gradient(135deg, #d4f5d4, #fde8ef)",
+  },
+  {
+    emoji: "🦄",
+    name: "Unicornio Arcoíris",
+    message: "Porque tú eres mágica. Punto. No hay más que decir.",
+    color: "#c084fc",
+    bg: "linear-gradient(135deg, #e8d5f5, #fde8ef)",
+  },
+];
+---
+
+<section
+  id="peluches"
+  class="section-base"
+  style="background: linear-gradient(180deg, #e8d5f5 0%, #fde8ef 100%);"
+>
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-16 reveal">
+      <span
+        class="inline-block glass-card px-5 py-2 text-sm font-semibold tracking-widest uppercase mb-4"
+        style="color:#c084fc;"
+      >
+        🧸 El Rincón de los Peluches
+      </span>
+      <h2
+        class="font-display text-5xl md:text-6xl font-bold gradient-text mb-4"
+      >
+        Tu pequeña familia
+      </h2>
+      <p class="text-lg max-w-xl mx-auto" style="color:#7c3060;">
+        Cada peluche tiene su propia historia. Y todos tienen algo en común:
+        te quieren tanto como yo. Pasa el mouse sobre ellos 🥰
+      </p>
+    </div>
+
+    <!-- Plushies grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-6">
+      {plushies.map((plush, i) => (
+        <div
+          class="plush-card glass-card p-6 text-center reveal cursor-pointer transition-transform duration-300 hover:scale-105"
+          style={`background:${plush.bg}; animation-delay:${i * 0.1}s;`}
+        >
+          <!-- Emoji with wobble on hover -->
+          <div class="mb-3">
+            <span
+              class="plush-emoji text-7xl inline-block"
+              role="img"
+              aria-label={plush.name}
+            >
+              {plush.emoji}
+            </span>
+          </div>
+
+          <h3
+            class="font-display text-lg font-bold mb-2"
+            style={`color:${plush.color};`}
+          >
+            {plush.name}
+          </h3>
+
+          <p class="text-sm leading-relaxed" style="color:#6b2050;">
+            {plush.message}
+          </p>
+
+          <!-- Small heart -->
+          <div class="mt-4 text-2xl animate-pulse-soft">💕</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Central love note -->
+    <div class="mt-16 reveal">
+      <div
+        class="glass-card max-w-2xl mx-auto p-8 text-center"
+        style="background:linear-gradient(135deg, rgba(255,240,245,0.8), rgba(232,213,245,0.8));"
+      >
+        <p class="text-5xl mb-4">🧸</p>
+        <p
+          class="font-script text-2xl leading-relaxed"
+          style="color:#e91e8c;"
+        >
+          "Que tengas tantos peluches es mi señal favorita de que tu corazón
+          sigue siendo tan puro y lleno de amor como el primer día."
+        </p>
+        <p class="mt-4 text-sm font-bold" style="color:#c084fc;">— Siempre, el que más te quiere 💜</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave divider -->
+  <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none pointer-events-none">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:80px;width:100%;">
+      <path d="M0,40 C360,80 1080,0 1440,50 L1440,80 L0,80 Z" fill="#fff8f0" />
+    </svg>
+  </div>
+</section>

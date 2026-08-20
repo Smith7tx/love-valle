@@ -1,0 +1,126 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Para Lana Vallentina 💕",
+  description = "Una página hecha con todo el amor del mundo para ti.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Preconnect for Google Fonts (loaded in global.css) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+
+  <body>
+    <!-- Floating heart particles background -->
+    <div id="hearts-container" aria-hidden="true"></div>
+
+    <!-- Main content slot -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- Music player (fixed bottom-right) -->
+    <div
+      id="music-player"
+      class="fixed bottom-6 right-6 z-50 glass-card p-4 flex items-center gap-3 cursor-pointer select-none"
+      style="min-width:200px;"
+      title="Reproducir música"
+    >
+      <!-- Visualizer bars -->
+      <div class="flex items-end gap-[3px] h-6" id="visualizer">
+        <div class="music-bar paused" style="height:8px"></div>
+        <div class="music-bar paused" style="height:14px"></div>
+        <div class="music-bar paused" style="height:20px"></div>
+        <div class="music-bar paused" style="height:12px"></div>
+        <div class="music-bar paused" style="height:6px"></div>
+      </div>
+      <div>
+        <p class="text-xs font-bold text-[#e91e8c] leading-tight">A Thousand Years</p>
+        <p class="text-[10px] text-[#c084fc]">Christina Perri ♪</p>
+      </div>
+      <span id="play-icon" class="text-[#e91e8c] text-xl">▶</span>
+
+      <!-- Hidden audio element -->
+      <!-- 
+        NOTE: Place the audio file at /public/music/song.mp3
+        A Thousand Years – Christina Perri (or any song you choose).
+        This is a local file reference; no external audio is auto-loaded.
+      -->
+      <audio id="bg-music" loop preload="none">
+        <source src="/music/song.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <script>
+      // ─── Floating hearts ────────────────────────────
+      const container = document.getElementById("hearts-container")!;
+      const heartChars = ["💕", "💗", "💖", "🌸", "✨", "💝", "🌺"];
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "heart-particle";
+        el.textContent =
+          heartChars[Math.floor(Math.random() * heartChars.length)];
+        const left = Math.random() * 100;
+        const duration = 7 + Math.random() * 9;
+        const delay = Math.random() * 10;
+        el.style.cssText = `--left:${left}%;--duration:${duration}s;--delay:${delay}s;`;
+        container.appendChild(el);
+      }
+
+      // ─── Scroll reveal ──────────────────────────────
+      const reveals = document.querySelectorAll<HTMLElement>(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      reveals.forEach((el) => observer.observe(el));
+
+      // ─── Music player ────────────────────────────────
+      const player = document.getElementById("music-player")!;
+      const audio = document.getElementById("bg-music") as HTMLAudioElement;
+      const bars = document.querySelectorAll<HTMLElement>(".music-bar");
+      const playIcon = document.getElementById("play-icon")!;
+      let playing = false;
+
+      player.addEventListener("click", async () => {
+        if (!playing) {
+          try {
+            await audio.play();
+            bars.forEach((b) => b.classList.remove("paused"));
+            playIcon.textContent = "⏸";
+            playing = true;
+          } catch {
+            console.log("Agrega el archivo de música en /public/music/song.mp3");
+          }
+        } else {
+          audio.pause();
+          bars.forEach((b) => b.classList.add("paused"));
+          playIcon.textContent = "▶";
+          playing = false;
+        }
+      });
+    </script>
+  </body>
+</html>

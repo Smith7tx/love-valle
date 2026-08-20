@@ -1,0 +1,161 @@
+---
+interface Animal {
+  emoji: string;
+  name: string;
+  sciName: string;
+  description: string;
+  reason: string;
+  bgGradient: string;
+}
+
+const animals: Animal[] = [
+  {
+    emoji: "🦙",
+    name: "Alpaca",
+    sciName: "Vicugna pacos",
+    description: "De las alturas andinas del Perú, estas criaturas esponjosas viven entre las nubes.",
+    reason: "Tiene el mismo efecto que tú: da ganas de abrazarla sin parar.",
+    bgGradient: "linear-gradient(135deg, #f9c0d2 0%, #fde8ef 100%)",
+  },
+  {
+    emoji: "🐧",
+    name: "Pingüino de Humboldt",
+    sciName: "Spheniscus humboldti",
+    description: "Habita las costas peruanas y argentinas. Son fieles a su pareja toda la vida.",
+    reason: "Como yo contigo: una pareja para toda la vida.",
+    bgGradient: "linear-gradient(135deg, #e8d5f5 0%, #c084fc22 100%)",
+  },
+  {
+    emoji: "🦜",
+    name: "Guacamayo Escarlata",
+    sciName: "Ara macao",
+    description: "El ave más colorida de la Amazonía peruana. Sus colores son una obra de arte viva.",
+    reason: "Tan llena de color y vida como eres tú.",
+    bgGradient: "linear-gradient(135deg, #ffd6e7 0%, #fff0f5 100%)",
+  },
+  {
+    emoji: "🦫",
+    name: "Vizcacha",
+    sciName: "Lagidium viscacia",
+    description: "Pequeña y adorable, vive en las rocas de los Andes y tiene unas orejas larguísimas.",
+    reason: "Pequeña, tierna y absolutamente irresistible. Igual que tú.",
+    bgGradient: "linear-gradient(135deg, #f9c74f22 0%, #fde8ef 100%)",
+  },
+  {
+    emoji: "🐊",
+    name: "Caimán negro",
+    sciName: "Melanosuchus niger",
+    description: "El guardián majestuoso de la Amazonía peruana. Imponente y misterioso.",
+    reason: "A veces eres feroz también, y eso te hace única. 😄",
+    bgGradient: "linear-gradient(135deg, #b5ead7 0%, #fde8ef 100%)",
+  },
+  {
+    emoji: "🌺",
+    name: "Gallito de las Rocas",
+    sciName: "Rupicola peruvianus",
+    description: "El ave nacional de Perú. Anaranjado brillante, es el más elegante de la selva.",
+    reason: "Tan brillante y llamativa como tú cuando entras a un cuarto.",
+    bgGradient: "linear-gradient(135deg, #ffb347 22%, #fde8ef 100%)",
+  },
+];
+---
+
+<section
+  id="animales"
+  class="section-base"
+  style="background: linear-gradient(180deg, #fde8ef 0%, #fff0f5 100%);"
+>
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-16 reveal">
+      <span
+        class="inline-block glass-card px-5 py-2 text-sm font-semibold tracking-widest uppercase mb-4"
+        style="color:#e91e8c;"
+      >
+        🐾 Fauna & Ternura
+      </span>
+      <h2
+        class="font-display text-5xl md:text-6xl font-bold gradient-text mb-4"
+      >
+        Los animales del Perú
+      </h2>
+      <p class="text-lg max-w-xl mx-auto" style="color:#7c3060;">
+        La naturaleza de mi país es tan hermosa como tú. 
+        Y cada uno de estos seres me recuerda algo especial.
+      </p>
+    </div>
+
+    <!-- Animals grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {animals.map((animal, i) => (
+        <div
+          class="animal-card glass-card overflow-hidden reveal cursor-default"
+          style={`background:${animal.bgGradient}; animation-delay:${i * 0.12}s;`}
+        >
+          <div class="p-6">
+            <!-- Emoji -->
+            <div class="text-center mb-3">
+              <span
+                class="animal-emoji text-7xl inline-block transition-transform duration-300"
+                role="img"
+                aria-label={animal.name}
+              >
+                {animal.emoji}
+              </span>
+            </div>
+
+            <!-- Name -->
+            <h3
+              class="font-display text-xl font-bold text-center mb-1"
+              style="color:#5a0040;"
+            >
+              {animal.name}
+            </h3>
+            <p
+              class="text-xs italic text-center mb-3"
+              style="color:#c084fc;"
+            >
+              {animal.sciName}
+            </p>
+
+            <!-- Description -->
+            <p class="text-sm leading-relaxed mb-4 text-center" style="color:#6b2050;">
+              {animal.description}
+            </p>
+
+            <!-- Divider -->
+            <div
+              class="h-px mb-4"
+              style="background:linear-gradient(to right, transparent, #f48fb1, transparent);"
+            ></div>
+
+            <!-- Why it reminds me of her -->
+            <p
+              class="font-script text-base text-center"
+              style="color:#e91e8c;"
+            >
+              💕 {animal.reason}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Peru love note -->
+    <div class="mt-16 text-center reveal">
+      <div class="glass-card inline-block px-10 py-6 max-w-lg">
+        <p class="text-4xl mb-3">🇵🇪</p>
+        <p class="font-display text-xl italic" style="color:#7c3060;">
+          "Mi tierra es hermosa, pero nada en ella brilla tanto como tú."
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave divider -->
+  <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none pointer-events-none">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:80px;width:100%;">
+      <path d="M0,60 C480,0 960,80 1440,30 L1440,80 L0,80 Z" fill="#e8d5f5" />
+    </svg>
+  </div>
+</section>

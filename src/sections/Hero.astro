@@ -1,0 +1,98 @@
+---
+// Hero section – opening romantic statement
+---
+
+<section
+  id="inicio"
+  class="section-base relative min-h-screen flex flex-col items-center justify-center text-center"
+  style="background: linear-gradient(160deg, #fff0f5 0%, #fde8ef 40%, #e8d5f5 100%);"
+>
+  <!-- Decorative blobs -->
+  <div
+    class="absolute -top-20 -left-20 w-80 h-80 rounded-full opacity-30 pointer-events-none"
+    style="background: radial-gradient(circle, #f48fb1, transparent);"
+  ></div>
+  <div
+    class="absolute -bottom-20 -right-20 w-96 h-96 rounded-full opacity-25 pointer-events-none"
+    style="background: radial-gradient(circle, #c084fc, transparent);"
+  ></div>
+
+  <!-- Spinning flower decoration -->
+  <div class="absolute top-10 right-10 text-5xl animate-spin-slow opacity-40 pointer-events-none">🌸</div>
+  <div class="absolute bottom-10 left-10 text-4xl animate-spin-slow opacity-30 pointer-events-none" style="animation-direction:reverse;">🌺</div>
+
+  <!-- Stars -->
+  {[...Array(8)].map((_, i) => (
+    <span
+      class="absolute text-lg animate-twinkle pointer-events-none"
+      style={`
+        top:${10 + Math.floor(Math.random() * 80)}%;
+        left:${5 + Math.floor(Math.random() * 90)}%;
+        animation-delay:${i * 0.3}s;
+        opacity:0.5;
+      `}
+    >✨</span>
+  ))}
+
+  <!-- Main content -->
+  <div class="relative z-10 max-w-3xl mx-auto px-4">
+    <!-- Greeting tag -->
+    <div class="animate-fadeInDown mb-6">
+      <span
+        class="inline-block glass-card px-5 py-2 text-sm font-semibold tracking-widest uppercase"
+        style="color:#e91e8c; letter-spacing:0.15em;"
+      >
+        💌 Una sorpresa especial para ti
+      </span>
+    </div>
+
+    <!-- Main name -->
+    <h1
+      class="font-display text-6xl md:text-8xl font-bold gradient-text animate-fadeInUp mb-4"
+      style="line-height:1.1; animation-delay:0.2s;"
+    >
+      Lana Vallentina
+    </h1>
+
+    <!-- Subtitle -->
+    <p
+      class="font-script text-3xl md:text-4xl mt-4 animate-fadeInUp"
+      style="color:#c084fc; animation-delay:0.4s;"
+    >
+      Mi lugar favorito en el mundo 🌎
+    </p>
+
+    <!-- Divider heart -->
+    <div class="flex items-center justify-center gap-4 my-8 animate-fadeInUp" style="animation-delay:0.6s;">
+      <div class="h-px flex-1 max-w-[120px]" style="background:linear-gradient(to right, transparent, #f48fb1);"></div>
+      <span class="text-4xl animate-pulse-soft">💖</span>
+      <div class="h-px flex-1 max-w-[120px]" style="background:linear-gradient(to left, transparent, #f48fb1);"></div>
+    </div>
+
+    <!-- Romantic message -->
+    <p
+      class="text-lg md:text-xl leading-relaxed animate-fadeInUp max-w-xl mx-auto"
+      style="color:#7c3060; animation-delay:0.8s;"
+    >
+      Esta página es solo para ti. Hecha con todo el amor que tengo,
+      pensando en cada cosa que te hace brillar, en cada risa tuya que
+      ilumina mi mundo. Bienvenida, preciosa.
+    </p>
+
+    <!-- CTA scroll -->
+    <a
+      href="#viajes"
+      class="animate-fadeInUp inline-flex items-center gap-2 mt-10 px-8 py-4 rounded-full font-bold text-white transition-all duration-300 hover:scale-105 hover:shadow-xl"
+      style="background:linear-gradient(135deg,#e91e8c,#c084fc); animation-delay:1s; text-decoration:none; box-shadow:0 4px 20px rgba(233,30,140,0.4);"
+    >
+      Explorar tu mundo ↓
+    </a>
+  </div>
+
+  <!-- Bottom wave divider -->
+  <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none pointer-events-none">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:80px;width:100%;">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#fff8f0" />
+    </svg>
+  </div>
+</section>
